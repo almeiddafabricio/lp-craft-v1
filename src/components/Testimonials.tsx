@@ -5,7 +5,7 @@ import { Tape } from "./ui/Decor";
 import { Reveal } from "./ui/Reveal";
 import { Section, SectionTitle } from "./ui/Section";
 import { SwipeCarousel } from "./ui/SwipeCarousel";
-import { VturbPlayer } from "./ui/VturbPlayer";
+import { VturbIframe } from "./ui/VturbIframe";
 
 /* Mesmo tamanho para o vídeo e os prints (carrossel no celular, 3 por linha no desktop) */
 const ITEM_CLASS = "w-[72%] shrink-0 snap-center sm:w-[45%] md:w-[calc((100%-3rem)/3)] md:max-w-[300px]";
@@ -27,21 +27,26 @@ export function Testimonials() {
         nextLabel="Ver próximo depoimento"
         listClassName="-mx-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-4 pt-4 md:mx-0 md:flex-wrap md:justify-center md:gap-6 md:overflow-visible md:px-0"
       >
-        {/* Vídeo de depoimento (VTurb, 9:16). Não toca sozinho; o player só baixa perto da seção */}
+        {/* Vídeo de depoimento (VTurb em iframe, 9:16). Não toca sozinho; só carrega perto da seção */}
         <li className={ITEM_CLASS}>
           <Reveal>
-            <div className="paper relative p-1.5" style={{ rotate: `${paperRotation(6) * 1.6}deg` }}>
+            <div
+              id={`ifr_${VTURB_FEEDBACK.playerId}_wrapper`}
+              className="paper relative p-1.5"
+              style={{ rotate: `${paperRotation(6) * 1.6}deg` }}
+            >
               <Tape color="yellow" className="-top-3 left-1/2 z-10 w-16 -translate-x-1/2 rotate-[3deg]" />
               <div
+                id={`ifr_${VTURB_FEEDBACK.playerId}_aspect`}
                 className="relative aspect-[9/16] w-full overflow-hidden rounded-[2px] bg-[#0f0f0f] bg-cover bg-center"
                 style={{ backgroundImage: `url(${VTURB_FEEDBACK.poster})` }}
               >
-                <VturbPlayer
+                <VturbIframe
                   playerId={VTURB_FEEDBACK.playerId}
-                  playerScript={VTURB_FEEDBACK.playerScript}
-                  label="Vídeo de depoimento de cliente"
-                  lazy
-                  className="relative z-[1] h-full w-full"
+                  embedUrl={VTURB_FEEDBACK.embedUrl}
+                  sdkUrl={VTURB_FEEDBACK.sdkUrl}
+                  title="Vídeo de depoimento de cliente"
+                  className="absolute inset-0 h-full w-full"
                 />
               </div>
             </div>

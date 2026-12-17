@@ -41,21 +41,23 @@ export const PRIVACY_URL = "#";
  * e carregador do player no fim do <body>). Ao trocar o vídeo, troque nos dois lugares.
  */
 export const VTURB = {
-  playerId: "6b0919da3e4b2acbe02ef297",
+  playerId: "6b1b5eaac918ff31e9bd3b2b",
   playerScript:
-    "https://scripts.converteai.net/013cfdba-18ef-4f69-837c-ee091b5a6ffe/players/6b0919da3e4b2acbe02ef297/v4/player.js",
+    "https://scripts.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/players/6b1b5eaac918ff31e9bd3b2b/v4/player.js",
   /** Capa do vídeo: aparece na tela do celular enquanto o player carrega */
-  poster: "https://cdn.converteai.net/013cfdba-18ef-4f69-837c-ee091b5a6ffe/6b0919d5735c38b74fcb7629/poster.jpg",
+  poster: "https://cdn.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/6b1b5ea5adeb98933f939c7f/poster.jpg",
 } as const;
 
 /** Vídeo de depoimento (VTurb, vertical 9:16): 1º item do carrossel de feedbacks.
- *  Não começa sozinho; o player só é baixado quando o visitante chega perto da seção. */
+ *  Vai em iframe (código de embed em iframe da VTurb): roda isolado da página, sem dividir
+ *  scripts com a VSL do topo. Só carrega quando o visitante chega perto da seção. */
 export const VTURB_FEEDBACK = {
-  playerId: "6b09ddb3fb864cac5936e4d9",
-  playerScript:
-    "https://scripts.converteai.net/013cfdba-18ef-4f69-837c-ee091b5a6ffe/players/6b09ddb3fb864cac5936e4d9/v4/player.js",
-  /** Capa do vídeo: aparece no card enquanto o player carrega */
-  poster: "https://cdn.converteai.net/013cfdba-18ef-4f69-837c-ee091b5a6ffe/6b09ddaa1758d717ce0cb674/poster.jpg",
+  playerId: "6b2361e8997d30d7beb9ae06",
+  embedUrl:
+    "https://scripts.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/players/6b2361e8997d30d7beb9ae06/v4/embed.html",
+  sdkUrl: "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js",
+  /** Capa do vídeo: aparece no card enquanto o iframe carrega */
+  poster: "https://cdn.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/6b2361e5bcdb38db0d62a208/poster.jpg",
 } as const;
 
 /** Preços (em reais). Usados nos cards de plano e no pop-up de upsell. */

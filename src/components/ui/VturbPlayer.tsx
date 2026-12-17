@@ -7,11 +7,6 @@ type Props = {
   playerScript: string;
   /** Nome acessível do vídeo */
   label: string;
-  /**
-   * true: só baixa o player quando o bloco chega perto da tela (vídeos mais abaixo na página).
-   * false: baixa já ao montar (a VSL do topo, que o index.html já carrega no build).
-   */
-  lazy?: boolean;
   className?: string;
 };
 
@@ -30,7 +25,7 @@ function loadPlayerScript(src: string) {
  * React não mexer no que o player injeta dentro dele: sem isso, a hidratação poderia apagar o vídeo.
  * Preenche o bloco pai (use um pai com a proporção do vídeo).
  */
-export function VturbPlayer({ playerId, playerScript, label, lazy = false, className }: Props) {
+export function VturbPlayer({ playerId, playerScript, label, className }: Props) {
   const slotRef = useRef<HTMLDivElement>(null);
 
   // A miniatura que o player injeta vem sem "alt" (falha de acessibilidade/SEO no Lighthouse):
@@ -45,25 +40,10 @@ export function VturbPlayer({ playerId, playerScript, label, lazy = false, class
     return () => observer.disconnect();
   }, []);
 
+  // No build, o index.html já carrega este player; aqui só garante o carregamento no modo dev
   useEffect(() => {
-    const slot = slotRef.current;
-    if (!lazy || !slot || typeof IntersectionObserver === "undefined") {
-      loadPlayerScript(playerScript);
-      return;
-    }
-    // Começa a baixar um pouco antes de aparecer (≈1 tela), para já estar pronto na chegada
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          loadPlayerScript(playerScript);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "800px 0px" },
-    );
-    io.observe(slot);
-    return () => io.disconnect();
-  }, [lazy, playerScript]);
+    loadPlayerScript(playerScript);
+  }, [playerScript]);
 
   const html = `<vturb-smartplayer id="vid-${playerId}" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>`;
   return (
