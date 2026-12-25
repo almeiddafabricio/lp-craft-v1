@@ -41,23 +41,23 @@ export const PRIVACY_URL = "#";
  * e carregador do player no fim do <body>). Ao trocar o vídeo, troque nos dois lugares.
  */
 export const VTURB = {
-  playerId: "6b1b5eaac918ff31e9bd3b2b",
+  playerId: "6b2e06678a46a659d74cce0a",
   playerScript:
-    "https://scripts.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/players/6b1b5eaac918ff31e9bd3b2b/v4/player.js",
+    "https://scripts.converteai.net/84088c00-d624-4846-8e27-39828243990f/players/6b2e06678a46a659d74cce0a/v4/player.js",
   /** Capa do vídeo: aparece na tela do celular enquanto o player carrega */
-  poster: "https://cdn.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/6b1b5ea5adeb98933f939c7f/poster.jpg",
+  poster: "https://cdn.converteai.net/84088c00-d624-4846-8e27-39828243990f/6b2e0663cf0822eff1db2850/poster.jpg",
 } as const;
 
 /** Vídeo de depoimento (VTurb, vertical 9:16): 1º item do carrossel de feedbacks.
  *  Vai em iframe (código de embed em iframe da VTurb): roda isolado da página, sem dividir
  *  scripts com a VSL do topo. Só carrega quando o visitante chega perto da seção. */
 export const VTURB_FEEDBACK = {
-  playerId: "6b2361e8997d30d7beb9ae06",
+  playerId: "6b2e065f2042ccc4da332458",
   embedUrl:
-    "https://scripts.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/players/6b2361e8997d30d7beb9ae06/v4/embed.html",
+    "https://scripts.converteai.net/84088c00-d624-4846-8e27-39828243990f/players/6b2e065f2042ccc4da332458/v4/embed.html",
   sdkUrl: "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js",
   /** Capa do vídeo: aparece no card enquanto o iframe carrega */
-  poster: "https://cdn.converteai.net/bc0580f9-e97a-4019-ac88-9467636745fb/6b2361e5bcdb38db0d62a208/poster.jpg",
+  poster: "https://cdn.converteai.net/84088c00-d624-4846-8e27-39828243990f/6b2e065c8a46a659d74cce09/poster.jpg",
 } as const;
 
 /** Preços (em reais). Usados nos cards de plano e no pop-up de upsell. */
